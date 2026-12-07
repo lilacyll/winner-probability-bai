@@ -1,0 +1,212 @@
+{
+  "protocol_id": "lognormal_public_config_v2",
+  "schema_version": "lognormal_public_config_v2",
+  "experiment_id": "lognormal",
+  "instance_file": "../instances/simulation_data.json",
+  "model": {
+    "mu_bounds": [
+      -6.0,
+      -4.0
+    ],
+    "sigma_bounds": [
+      0.5,
+      1.0
+    ]
+  },
+  "algorithm_order": [
+    "fl_tas_p_ours_operator",
+    "oracle_operator",
+    "uniform_operator"
+  ],
+  "algorithm_display_names": {
+    "fl_tas_p_ours_operator": "TaS-P",
+    "oracle_operator": "Oracle",
+    "uniform_operator": "Uniform"
+  },
+  "delta_grid": [
+    0.1,
+    0.01,
+    0.001,
+    0.0001,
+    1e-05
+  ],
+  "base_seed_ids": {
+    "start": 0,
+    "stop_inclusive": 99
+  },
+  "sampling": {
+    "init_pulls_per_arm": 10,
+    "initialization_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      0,
+      1,
+      2,
+      3,
+      4,
+      0,
+      1,
+      2,
+      3,
+      4,
+      0,
+      1,
+      2,
+      3,
+      4,
+      0,
+      1,
+      2,
+      3,
+      4,
+      0,
+      1,
+      2,
+      3,
+      4,
+      0,
+      1,
+      2,
+      3,
+      4,
+      0,
+      1,
+      2,
+      3,
+      4,
+      0,
+      1,
+      2,
+      3,
+      4,
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "target_update_every_adaptive_decision": 1,
+    "tracking": "vanishing_cumulative_C_tracking_adaptive_only",
+    "forced_mass": 0.0,
+    "optimizer_min_weight": 0.0,
+    "uniform_sampling": "deterministic_adaptive_least_count_smallest_arm_tie",
+    "oracle_sampling": "categorical_fixed_true_parameter_target"
+  },
+  "numerics": {
+    "n_gh_final": 512,
+    "n_gh_reference": 1024,
+    "rel_step_final": 5e-05,
+    "finite_difference_stencil": "boundary_aware_central_or_inward_second_order",
+    "optimizer_tie_tolerance_relative": 1e-12
+  },
+  "threshold": {
+    "formula_id": "joint_unknown_variance_normal_nig_mixture_regret_arb_v1",
+    "prior_means": [
+      -6.0,
+      -5.0,
+      -4.0
+    ],
+    "prior_kappa": 0.01,
+    "prior_alpha": 2.0,
+    "prior_beta_grid": [
+      0.01,
+      0.1,
+      1.0,
+      3.0
+    ],
+    "precision_bits_schedule": [
+      192,
+      256,
+      384
+    ]
+  },
+  "stopping": {
+    "check_schedule_mode": "instance_expected_probes_persistent_binary_v1",
+    "expected_stop_time_estimation_scope": "once_per_algorithm_delta_shared_across_100_trials",
+    "expected_stop_time_formula_id": "instance_rate_chernoff_proxy_expected_stop_v1",
+    "probe_fractions": [
+      0.5,
+      0.75,
+      1.0
+    ],
+    "post_expectation_growth_factor": 1.25,
+    "cross_delta_source_policy": "same_algorithm_same_seed_immediate_previous_delta_complete",
+    "cross_delta_source_state": "previous_delta_online_t_final_checkpoint_and_history",
+    "cross_delta_probe_floor": "max_initialization_each_original_probe_previous_t_final_then_deduplicate",
+    "cross_delta_source_write_policy": "read_only_never_overwrite",
+    "cross_delta_target_write_policy": "regenerate_under_target_delta_trial_directory",
+    "persistent_crossing_assumption": true,
+    "binary_search_virtual_noncross_time": 49,
+    "initialization_check_time": 50,
+    "primary_stopping_time": "tau_backtracked_adjacent",
+    "online_detection_time": "tau_online_grid",
+    "global_exact_first_passage_claimed": false,
+    "exactness_condition": "persistent_crossing_assumption",
+    "nonmonotone_policy": "fail_closed",
+    "crossing_authorized_by": "full_unknown_gaussian_bnb_only",
+    "common_chernoff_formal": false
+  },
+  "certificate": {
+    "formula_id": "unknown_sigma_wp_glr_primal_bb_crossing_v1",
+    "mesh": 0.001,
+    "stage_caps_per_challenger": [
+      100000,
+      200000,
+      400000,
+      800000
+    ],
+    "max_boxes_per_challenger": 800000,
+    "stage_gate_lower_ratio": {
+      "100000": 0.8,
+      "200000": 0.9,
+      "400000": 0.95
+    },
+    "precision_bits_schedule": [
+      192,
+      256,
+      384
+    ],
+    "validated_bins_schedule": [
+      256,
+      512,
+      1024
+    ],
+    "proof_logic_tolerance": 0.0,
+    "feasibility_tolerance": 0.0,
+    "objective_slack": 0.0,
+    "pinsker_can_authorize_crossing": false,
+    "bnb_checkpoint_boxes": 10000,
+    "bnb_checkpoint_active_seconds": 60
+  },
+  "oracle": {
+    "formula_id": "fixed_oracle_allocation_v1",
+    "frozen_target_file": "../oracle_targets/lognormal_oracle.json",
+    "frozen_target_file_sha256": "828018653c388ac07edd1d9994b99e22247c0b8af2052e746087f937c1ba1228"
+  },
+  "checkpoint": {
+    "observations": 100,
+    "active_seconds": 300,
+    "bnb_boxes": 10000,
+    "bnb_active_seconds": 60,
+    "rolling_full_snapshots": 3
+  },
+  "storage": {
+    "raw_chunk_observations": 10000,
+    "raw_reward_dtype": "float64",
+    "trajectory_stride": 1
+  },
+  "smoke": {
+    "certificate_mesh": 0.1,
+    "certificate_stage_caps_per_challenger": [
+      20,
+      40,
+      80
+    ],
+    "certificate_max_boxes_per_challenger": 81,
+    "validated_bins": 256,
+    "observation_budget_default": 120
+  }
+}

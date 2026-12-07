@@ -1,0 +1,17 @@
+{
+  "schema_version": "wpbai_fixed_oracle_weights_v2",
+  "experiment_id": "normal_unknown_variance",
+  "instance_id": "normal_unknown_variance_k5",
+  "formula_id": "fixed_oracle_allocation_v1",
+  "oracle_identity_sha256": "5b4366bc3bb20f3e86dba3bc9f7286370e94a0d1d9a8c70d4886b70116f3fd40",
+  "w": [
+    0.06926217418328438,
+    0.6695356150828035,
+    0.10454324542781397,
+    0.08350159827916719,
+    0.073157367026931
+  ],
+  "target_sha256": "9fe1481274336a55ba755b6241adf71dc1405eeea92470a65ebffb7e31f2b091",
+  "allocation_accepted_for_sampling": true,
+  "certification_status": "fixed_allocation_no_global_optimality_claim"
+}

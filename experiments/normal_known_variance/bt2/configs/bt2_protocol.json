@@ -1,0 +1,44 @@
+{
+  "instance": "Gaussian rewards with known variances",
+  "mu": [
+    0.5,
+    0.4,
+    -0.1,
+    -0.4,
+    -0.7
+  ],
+  "sigma": [
+    0.2,
+    0.8,
+    0.2,
+    0.2,
+    0.2
+  ],
+  "seeds": [
+    0,
+    99
+  ],
+  "deltas": [
+    0.1,
+    0.01,
+    0.001,
+    0.0001,
+    1E-05
+  ],
+  "algorithm": "bt2_chernoff",
+  "prior_mu": 0,
+  "prior_kappa": 0.01,
+  "posterior": "N(sum/(n+0.01),sigma_known^2/(n+0.01)) truncated to [-1,1]",
+  "sampling_rng_namespace": "bt2_posterior_rank_mean_known_beta0p5",
+  "reward_rng_namespace": "wpbai/normal-known/v1.40, reward, arm index",
+  "initialization": "10 pulls per arm, cyclic arm order",
+  "statistic": "min_j (mhat_b-mhat_j)^2/[2*(sigma_b^2/N_b+sigma_j^2/N_j)], mhat clipped to [-1,1]",
+  "threshold": "log(1/delta)+log(K-1)+1.1*log(t+1)",
+  "check_schedule": "every observation from initialization completion, first crossing",
+  "shared_delta_paths": true,
+  "max_observations": null,
+  "public_revision": "uncapped_bt2_zero_based_v2",
+  "arm_index_base": 0,
+  "shared_delta_path_mode": "deterministic_replay_from_initialization",
+  "algorithm_description": "posterior-rank Top-Two mean-based known Gaussian, beta=0.5; not rejection TTTS"
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": "wpbai_fixed_oracle_weights_v2",
+  "experiment_id": "lognormal",
+  "instance_id": "lognormal_k5",
+  "formula_id": "fixed_oracle_allocation_v1",
+  "oracle_identity_sha256": "53d29ea5b6c12e866417270c19a2824a77f7b6b515327edbcacd768a8bbae167",
+  "w": [
+    0.4223618890984371,
+    0.39430287047180845,
+    0.0759074663813896,
+    0.054461821914736065,
+    0.052965952133628806
+  ],
+  "target_sha256": "7b1ea2f2599929b1b822fd18a8d72e336f531b1bcadaf3dd691195abf1a67097",
+  "allocation_accepted_for_sampling": true,
+  "certification_status": "fixed_allocation_no_global_optimality_claim"
+}

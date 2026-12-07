@@ -1,0 +1,7 @@
+# Scientific dependency versions recorded by the original experiment packages.
+numpy==1.26.4
+scipy==1.11.4
+pandas==2.1.4
+pyarrow==14.0.2
+python-flint==0.8.0
+mpmath==1.3.0

@@ -1,0 +1,16 @@
+{
+  "schema_version": "wpbai_frozen_oracle_target_v1",
+  "instance_id": "normal_known_k5_unequal_sigma_v1",
+  "w": [
+    0.20790330922274486,
+    0.7792907786129558,
+    0.012047551986289347,
+    0.0005194402857102843,
+    0.00023891989229971337
+  ],
+  "target_sha256": "503b5d6fd2b399ce73f47d2d9480b4caf2350b625b6979568091c71b2df39d1c",
+  "allocation_accepted_for_sampling": true,
+  "experiment_id": "normal_known_variance_baseline",
+  "formula_id": "fixed_wp_allocation_v1",
+  "oracle_identity_sha256": "9cd8ace841b83c6dcbdd8ad2f7451b8eee2d40db544571d08b1fe26e9f5a2782"
+}

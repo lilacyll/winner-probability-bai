@@ -1,0 +1,64 @@
+{
+  "schema_version": "normal_unknown_variance_fixed_budget_v1",
+  "instance": {
+    "mu": [
+      0.5,
+      0.4,
+      -0.1,
+      -0.4,
+      -0.7
+    ],
+    "sigma": [
+      0.1,
+      1.5,
+      1.0,
+      1.1,
+      1.5
+    ]
+  },
+  "model": {
+    "mu_bounds": [
+      -1.0,
+      1.0
+    ],
+    "sigma_bounds": [
+      0.1,
+      1.5
+    ]
+  },
+  "budget": 4000,
+  "initialization_per_arm": 10,
+  "report_every": 250,
+  "seed_start": 0,
+  "seed_stop": 99,
+  "algorithms": [
+    "tas-p",
+    "oracle",
+    "uniform",
+    "lucb-p",
+    "bt2-p"
+  ],
+  "statistical_stopping_checks": false,
+  "numerics": {
+    "gauss_legendre_order": 16,
+    "confidence_quantile_bins": 513
+  },
+  "sampling_ci_error_budget": 0.05,
+  "posterior_prior": {
+    "mean": 0.0,
+    "kappa": 0.01,
+    "alpha": 2.0,
+    "beta": 0.5
+  },
+  "oracle": {
+    "weights": [
+      0.06926217418328438,
+      0.6695356150828035,
+      0.10454324542781397,
+      0.08350159827916719,
+      0.073157367026931
+    ],
+    "weights_float64_le_sha256": "9fe1481274336a55ba755b6241adf71dc1405eeea92470a65ebffb7e31f2b091",
+    "status": "fixed_numerical_allocation_no_global_optimality_claim"
+  }
+}
