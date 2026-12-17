@@ -1,4 +1,4 @@
-# Winner-Probability Best-Arm Identification
+# Best Arm Identification via Winner Probability
 [![arXiv](https://img.shields.io/badge/arXiv-2612.25988-b31b1b.svg)](https://arxiv.org/abs/2612.25988)
 
 Algorithm implementations for four experiments in three distribution settings.
